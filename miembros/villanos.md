@@ -5,3 +5,8 @@
 3. Dos Caras
 4. Harly Queen
 5. Joker
+
+## Financiamiento
+1. Dinero de Bancos
+2. Joyas Robadas
+3. Lingotes de Oro
