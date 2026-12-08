@@ -13,12 +13,26 @@ jobs:
 
       - name: Reporte de identidad
         run: |
-          echo "Reporte de indentidad"
+          echo "Reporte de identidad"
           echo "===================="
           echo ""
           echo "Nombre clave ${{ github.actor }}"
           echo "Contexto de GitHub"
           echo "Repositorio: ${{ github.repository }}"
-          echo "Repositorio: ${{ github.sha }}"
-          echo "Repositorio: ${{ toJson(github) }}"
+          echo "Commit SHA: ${{ github.sha }}"
+          echo "Contexto JSON: ${{ toJson(github) }}"
+
+      - name: Capacidades de agentes
+        run: |
+          echo "Sistema operativo"
+          uname -a
+          echo "Habilidades tecnicas"
+          node --version
+          git --version
+          python3 --version
+
+      - name: Reconocimiento de terreno
+        run: |
+          echo "Reconocimiento de terreno"
+          
             
