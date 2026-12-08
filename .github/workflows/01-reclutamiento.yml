@@ -1,14 +1,24 @@
 
-name: Reclutamiendo de Agentes
+name: Reclutamiento de Agente
 
-on:  push
-  
+on: push
+
 jobs:
+  reporte-de-reclutamiento:
+    runs-on: ubuntu-latest
 
-    reporte-de-reclutamiento:
-        runs-on: ubuntu-latest
+    steps:
+      - name: El agente se presenta
+        run: echo "Hola, soy un Lex Luthor y estoy listo para reclutar agentes."
 
-        steps:
-        - name: El agente se presenta
-          run: echo "Hola estoy listo para reclutar agentes"
+      - name: Reporte de identidad
+        run: |
+          echo "Reporte de indentidad"
+          echo "===================="
+          echo ""
+          echo "Nombre clave ${{ github.actor }}"
+          echo "Contexto de GitHub"
+          echo "Repositorio: ${{ github.repository }}"
+          echo "Repositorio: ${{ github.sha }}"
+          echo "Repositorio: ${{ toJson(github) }}"
             
