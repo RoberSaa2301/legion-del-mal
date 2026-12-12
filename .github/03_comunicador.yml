@@ -1,0 +1,52 @@
+# This is a basic workflow to help you get started with Actions
+
+name: Comunicador de la legíon
+# Controls when the workflow will run
+on:
+  workflow_dispatch:
+    inputs:
+      villanos:
+        description: 'Que villano envía el mensaje'
+        required: true
+        type: choice
+        options:
+          - Lex Luthor
+          - Magneto
+          - Joker
+          - Harly Quin
+      mensaje:
+        description: 'Mensaje para consejo'
+        required: true
+        default: 'La misión fue un exito'
+      prioridad:
+        description: 'Nivel de prioridad'
+        required: true
+        type: choice
+        options:
+          - Normal
+          - Alta
+          - Critica      
+
+
+jobs:
+  transmitir mensaje:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+
+      - name: Run a multi-line script
+        run: |
+          run:
+            echo "=================="
+            echo "Tranmision interceptada"
+            echo "==================="
+            echo " "
+            echo "De: ${{ inputs.villano }}"
+            echo
+            echo "Mensaje: ${{ inputs.mensaje }}"
+            echo
+            echo "Prioridad: ${{ inputs.prioridad }}"
+
+            
