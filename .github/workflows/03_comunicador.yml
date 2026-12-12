@@ -1,7 +1,5 @@
-# This is a basic workflow to help you get started with Actions
+name: Comunicador de la legion
 
-name: Comunicador de la legíon
-# Controls when the workflow will run
 on:
   workflow_dispatch:
     inputs:
@@ -13,7 +11,7 @@ on:
           - Lex Luthor
           - Magneto
           - Joker
-          - Harly Quin
+          - Harley Quinn
       mensaje:
         description: 'Mensaje para consejo'
         required: true
@@ -25,29 +23,29 @@ on:
         options:
           - Normal
           - Alta
-          - Critica      
-
+          - Critica
 
 jobs:
-  transmitir mensaje:
+  transmitir-mensaje:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Instalar librerias
-      - run: sudo apt-get install -y cowsay
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
 
+      - name: Instalar librerias
+        run: sudo apt-get update && sudo apt-get install -y cowsay
 
       - name: Run a multi-line script
         run: |
-            echo "=================="
-            echo "Tranmision interceptada"
-            echo "==================="
-            echo ""
-            echo "De: ${{ inputs.villano }}"
-            echo  ""
-            echo "            Mensaje         "
-            cowsay -f eyes "Mensaje: ${{ inputs.mensaje }}"
-            echo ""
-            echo "Prioridad: ${{ inputs.prioridad }}"
-
+          echo "=================="
+          echo "Transmision interceptada"
+          echo "=================="
+          echo ""
+          echo "De: ${{ inputs.villanos }}"
+          echo ""
+          echo "            Mensaje         "
+          cowsay -f eyes "Mensaje: ${{ inputs.mensaje }}"
+          echo ""
+          echo "Prioridad: ${{ inputs.prioridad }}"
             
