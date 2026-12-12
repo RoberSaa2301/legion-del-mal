@@ -33,20 +33,21 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Instalar librerias
+      - run: sudo apt-get install -y cowsay
 
 
       - name: Run a multi-line script
         run: |
-          run:
             echo "=================="
             echo "Tranmision interceptada"
             echo "==================="
-            echo " "
+            echo ""
             echo "De: ${{ inputs.villano }}"
-            echo
-            echo "Mensaje: ${{ inputs.mensaje }}"
-            echo
+            echo  ""
+            echo "            Mensaje         "
+            cowsay -f eyes "Mensaje: ${{ inputs.mensaje }}"
+            echo ""
             echo "Prioridad: ${{ inputs.prioridad }}"
 
             
