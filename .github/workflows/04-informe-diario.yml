@@ -73,6 +73,6 @@ jobs:
         run: |
           git config user.name "Brainiac"
           git config user.email "brainiac@legion-del-mal.dev"
-          git add readme.md
+          git add README.md
           git commit -m "📊 Informe diario de dominación - $(date -u +%Y-%m-%d)"
           git push
