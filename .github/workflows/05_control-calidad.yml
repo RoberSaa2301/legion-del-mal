@@ -15,5 +15,5 @@ jobs:
     steps:
       - name: Brainiac accede a los planes
         run: |
-          chmod +x script/validar-planes.sh
+          chmod +x scripts/validar-planes.sh
           ./scripts/validar-planes.sh
