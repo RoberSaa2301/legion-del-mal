@@ -1,0 +1,19 @@
+name: Control de Calidad
+
+on:
+  # push:
+  #   branches: [main]
+  # pull_request:
+  #   branches: [main]
+
+  workflow_dispatch:
+
+jobs:
+  revision-de-calidad:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Brainiac accede a los planes
+        run: |
+          chmod +x script/validar-planes.sh
+          ./script/validar-planes.sh
