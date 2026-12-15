@@ -13,6 +13,9 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Descargar código del repositorio
+        uses: actions/checkout@v4
+
       - name: Brainiac accede a los planes
         run: |
           chmod +x scripts/validar-planes.sh
